@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2434
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ictsalesisco2434.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2434")
+  (:iri-base "https://itonami.cloud/ns/ict-sales-isco-2434#")
+
+  (class :ict-sales-isco-2434/LicensingBundle
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-sales-isco-2434/DomainGovernedArtifact])
+    (:primary-key :ict-sales-isco-2434/bundleId)
+    (:required [:ict-sales-isco-2434/bundleId :ict-sales-isco-2434/bundleName :ict-sales-isco-2434/maxSeats :ict-sales-isco-2434/compatibleComponents :ict-sales-isco-2434/probeId])
+    (:invariant "proposedSeatCount <= maxSeats")
+    (:meaning "Hard invariant enforcing that proposed seat count never exceeds the bundle's registered max-seats."))
+
+  (class :ict-sales-isco-2434/SeatProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-sales-isco-2434/DomainGovernedArtifact])
+    (:primary-key :ict-sales-isco-2434/proposalId)
+    (:required [:ict-sales-isco-2434/proposalId :ict-sales-isco-2434/proposedSeatCount :ict-sales-isco-2434/proposedComponents :ict-sales-isco-2434/validationStatus :ict-sales-isco-2434/submittedAt :ict-sales-isco-2434/bundleId :ict-sales-isco-2434/sessionId])
+    (:invariant "proposedComponents ⊆ compatibleComponents")
+    (:meaning "Hard invariant enforcing that every proposed component is a member of the bundle's registered compatible-components set."))
+
+  (class :ict-sales-isco-2434/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-sales-isco-2434/DomainGovernedArtifact])
+    (:primary-key :ict-sales-isco-2434/decisionId)
+    (:required [:ict-sales-isco-2434/decisionId :ict-sales-isco-2434/pipelineStage :ict-sales-isco-2434/humanApprovalRequired :ict-sales-isco-2434/decisionOutcome :ict-sales-isco-2434/decidedAt :ict-sales-isco-2434/proposalId])
+    (:invariant "pipelineStage ∈ {intake, advise, govern, decide, commit, hold}")
+    (:meaning "Enum-like concept constraining the langgraph StateGraph to valid stage transitions."))
+
+  (class :ict-sales-isco-2434/AdvisorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-sales-isco-2434/DomainGovernedArtifact])
+    (:primary-key :ict-sales-isco-2434/sessionId)
+    (:required [:ict-sales-isco-2434/sessionId :ict-sales-isco-2434/inquirySummary :ict-sales-isco-2434/adviceGiven :ict-sales-isco-2434/startedAt :ict-sales-isco-2434/completedAt])
+    (:invariant "decisionOutcome == commit → humanApprovalRequired == true")
+    (:meaning "Concept ensuring that commit outcomes require human-approval interrupt resolution before finalization."))
+
+  (class :ict-sales-isco-2434/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-sales-isco-2434/DomainGovernedArtifact])
+    (:primary-key :ict-sales-isco-2434/entryId)
+    (:required [:ict-sales-isco-2434/entryId :ict-sales-isco-2434/eventType :ict-sales-isco-2434/actorIdentity :ict-sales-isco-2434/occurredAt :ict-sales-isco-2434/decisionId])
+    (:invariant "AuditLedgerEntry.occurredAt is monotonically non-decreasing per decision")
+    (:meaning "Concept guaranteeing that audit ledger entries are append-only and never modified after recording."))
+
+  (class :ict-sales-isco-2434/PhysicsProbe
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-sales-isco-2434/DomainGovernedArtifact])
+    (:primary-key :ict-sales-isco-2434/probeId)
+    (:required [:ict-sales-isco-2434/probeId :ict-sales-isco-2434/measurementValue :ict-sales-isco-2434/constraintSatisfied :ict-sales-isco-2434/measuredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A measurement probe from the physical-AI bot (physai_measure.py / physai_evidence.py) that validates process-physics constraints against the ontology invariants."))
+
+  (relation :ict-sales-isco-2434/bundleContainsProposal
+    (:from :ict-sales-isco-2434/LicensingBundle)
+    (:to :ict-sales-isco-2434/SeatProposal)
+    (:foreign-key :ict-sales-isco-2434/bundleId))
+
+  (relation :ict-sales-isco-2434/proposalTriggersDecision
+    (:from :ict-sales-isco-2434/SeatProposal)
+    (:to :ict-sales-isco-2434/GovernanceDecision)
+    (:foreign-key :ict-sales-isco-2434/proposalId))
+
+  (relation :ict-sales-isco-2434/sessionProducesProposal
+    (:from :ict-sales-isco-2434/AdvisorSession)
+    (:to :ict-sales-isco-2434/SeatProposal)
+    (:foreign-key :ict-sales-isco-2434/sessionId))
+
+  (relation :ict-sales-isco-2434/decisionRecordedInLedger
+    (:from :ict-sales-isco-2434/GovernanceDecision)
+    (:to :ict-sales-isco-2434/AuditLedgerEntry)
+    (:foreign-key :ict-sales-isco-2434/decisionId))
+
+  (relation :ict-sales-isco-2434/probeValidatesBundle
+    (:from :ict-sales-isco-2434/PhysicsProbe)
+    (:to :ict-sales-isco-2434/LicensingBundle)
+    (:foreign-key :ict-sales-isco-2434/probeId))
+
+  (action :ict-sales-isco-2434/register-licensing-bundle
+    (:target :ict-sales-isco-2434/LicensingBundle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new licensing bundle with its seat-count ceiling and compatible-components set."))
+
+  (action :ict-sales-isco-2434/submit-seat-proposal
+    (:target :ict-sales-isco-2434/SeatProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a seat proposal for validation against the parent bundle's invariants."))
+
+  (action :ict-sales-isco-2434/run-governance-pipeline
+    (:target :ict-sales-isco-2434/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates the langgraph StateGraph pipeline (intake → advise → govern → decide → commit/hold) for a given proposal."))
+
+  (action :ict-sales-isco-2434/approve-human-interrupt
+    (:target :ict-sales-isco-2434/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Resolves a human-approval interrupt in the governance pipeline, allowing commit or hold."))
+
+  (action :ict-sales-isco-2434/record-audit-entry
+    (:target :ict-sales-isco-2434/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger for a state transition or approval event."))
+
+  (action :ict-sales-isco-2434/execute-physics-probe
+    (:target :ict-sales-isco-2434/PhysicsProbe)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs a measurement probe via the physical-AI bot to validate process-physics constraints."))
+
+)

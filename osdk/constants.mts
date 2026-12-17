@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-2434" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-243-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.ictsalesisco2434" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2434" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco2434" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ICT Sales Practice Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISCO-08 2434 (Information and Communications Technology Sales Professionals) covering licensing bundles, seat-count ceilings, component compatibility, and the langgraph decision" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/ict-sales-isco-2434-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-2434 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-2434: cloud-itonami-isco-2434" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco2434ToRepositoryAnchor",
+    "fromObject": "Isco2434SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco2434ToCanonicalParent",
+    "fromObject": "Isco2434SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-2434-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "LicensingBundle": "bundleId",
-  "SeatProposal": "proposalId",
-  "GovernanceDecision": "decisionId",
-  "AdvisorSession": "sessionId",
-  "AuditLedgerEntry": "entryId",
-  "PhysicsProbe": "probeId"
+  "Isco2434SchemeEntry": "schemeEntryId",
+  "Isco2434ConceptNode": "conceptNodeId",
+  "Isco2434CrosswalkEdge": "crosswalkEdgeId",
+  "Isco2434Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-licensing-bundle": {
-    "objectType": "LicensingBundle",
-    "primaryKey": "bundleId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco2434SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "submit-seat-proposal": {
-    "objectType": "SeatProposal",
-    "primaryKey": "proposalId"
+  "register-concept-node": {
+    "objectType": "Isco2434ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "run-governance-pipeline": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
-  },
-  "approve-human-interrupt": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
-  },
-  "execute-physics-probe": {
-    "objectType": "PhysicsProbe",
-    "primaryKey": "probeId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco2434CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitSeatProposal {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bundleId: {
-      displayName: 'BundleId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -41,35 +59,35 @@ export namespace submitSeatProposal {
       nullable: false;
       type: 'string';
     };
-    proposalId: {
-      displayName: 'ProposalId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    proposedComponents: {
-      displayName: 'ProposedComponents';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    proposedSeatCount: {
-      displayName: 'ProposedSeatCount';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    submittedAt: {
-      displayName: 'SubmittedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,19 +101,19 @@ export namespace submitSeatProposal {
       nullable: false;
       type: 'string';
     };
-    validationStatus: {
-      displayName: 'ValidationStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Submits a seat proposal for validation against the parent bundle's invariants.
+   * Deterministically register a ISCO-2434 concept node from the official codebook.
    */
   export interface Params {
-    readonly bundleId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,89 +123,89 @@ export namespace submitSeatProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposalId: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly proposedComponents: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposedSeatCount: ActionParam.PrimitiveType<'integer'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validationStatus: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a seat proposal for validation against the parent bundle's invariants.
+     * Deterministically register a ISCO-2434 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitSeatProposal.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitSeatProposal.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Submits a seat proposal for validation against the parent bundle's invariants.
+ * Deterministically register a ISCO-2434 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bundleId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"string">} proposedComponents
- * @param {ActionParam.PrimitiveType<"integer">} proposedSeatCount
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} validationStatus
  */
-export interface submitSeatProposal extends ActionDefinition<submitSeatProposal.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitSeatProposal';
-    description: "Submits a seat proposal for validation against the parent bundle's invariants.";
-    displayName: 'Submit Seat Proposal';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-2434 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      SeatProposal: {
+      Isco2434ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitSeatProposal.ParamsDefinition;
-    rid: 'ri.action.submit-seat-proposal';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-seat-proposal';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: submitSeatProposal.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'submitSeatProposal';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'submit-seat-proposal';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitSeatProposal: submitSeatProposal = {
-  apiName: 'submitSeatProposal',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'submit-seat-proposal',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

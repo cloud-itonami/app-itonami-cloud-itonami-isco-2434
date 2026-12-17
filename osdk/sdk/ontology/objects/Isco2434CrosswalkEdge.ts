@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SeatProposal } from './SeatProposal.js';
+import type { Isco2434ConceptNode } from './Isco2434ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,43 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AdvisorSession {
+export namespace Isco2434CrosswalkEdge {
   export type PropertyKeys =
-    | 'adviceGiven'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inquirySummary'
-    | 'sessionId'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proposals: SeatProposal.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2434ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdviceGiven'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adviceGiven: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace AdvisorSession {
     /**
      *   property status: active
      *
-     *   display name: 'InquirySummary'
+     *   display name: 'MappingRelation'
      */
-    readonly inquirySummary: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace AdvisorSession {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AdvisorSession, AdvisorSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2434CrosswalkEdge, Isco2434CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvisorSession.Props = keyof AdvisorSession.Props,
-  > = $Osdk.Instance<AdvisorSession, OPTIONS, K>;
+    K extends keyof Isco2434CrosswalkEdge.Props = keyof Isco2434CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2434CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvisorSession.Props = keyof AdvisorSession.Props,
+    K extends keyof Isco2434CrosswalkEdge.Props = keyof Isco2434CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AdvisorSession extends $ObjectTypeDefinition {
+export interface Isco2434CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AdvisorSession';
-  primaryKeyApiName: 'sessionId';
+  apiName: 'Isco2434CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AdvisorSession.ObjectSet;
-    props: AdvisorSession.Props;
-    linksType: AdvisorSession.Links;
-    strictProps: AdvisorSession.StrictProps;
-    requiredProps: 'sessionId';
-    apiName: 'AdvisorSession';
-    description: 'A session record from the ICTSalesAdvisor actor, capturing the intake and advise phases of the langgraph pipeline.';
-    displayName: 'Advisor Session';
+    objectSet: Isco2434CrosswalkEdge.ObjectSet;
+    props: Isco2434CrosswalkEdge.Props;
+    linksType: Isco2434CrosswalkEdge.Links;
+    strictProps: Isco2434CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2434CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2434 concepts to external registries.';
+    displayName: 'ISCO-2434 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,36 +160,42 @@ export interface AdvisorSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposals: $ObjectMetadata.Link<SeatProposal, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2434ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdviceGiven'
+       *   display name: 'CanonicalTargetId'
        */
-      adviceGiven: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ConceptNodeId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface AdvisorSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InquirySummary'
+       *   display name: 'MappingRelation'
        */
-      inquirySummary: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface AdvisorSession extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AdvisorSession';
+    rid: 'ri.Isco2434CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AdvisorSession = {
+export const Isco2434CrosswalkEdge = {
   type: 'object',
-  apiName: 'AdvisorSession',
+  apiName: 'Isco2434CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AdvisorSession',
+    rid: 'ri.Isco2434CrosswalkEdge',
   },
-} satisfies AdvisorSession & { internalDoNotUseMetadata: { rid: string } } as AdvisorSession;
+} satisfies Isco2434CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2434CrosswalkEdge;

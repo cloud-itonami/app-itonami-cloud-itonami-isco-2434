@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LicensingBundle } from './LicensingBundle.js';
+import type { Isco2434SchemeEntry } from './Isco2434SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,30 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysicsProbe {
+export namespace Isco2434Receipt {
   export type PropertyKeys =
-    | 'constraintSatisfied'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'measuredAt'
-    | 'measurementValue'
-    | 'probeId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly probes: LicensingBundle.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2434SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConstraintSatisfied'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly constraintSatisfied: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,21 +70,39 @@ export namespace PhysicsProbe {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementValue'
+     *   display name: 'ReceiptId'
      */
-    readonly measurementValue: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProbeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly probeId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,38 +115,44 @@ export namespace PhysicsProbe {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysicsProbe, PhysicsProbe.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2434Receipt, Isco2434Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsProbe.Props = keyof PhysicsProbe.Props,
-  > = $Osdk.Instance<PhysicsProbe, OPTIONS, K>;
+    K extends keyof Isco2434Receipt.Props = keyof Isco2434Receipt.Props,
+  > = $Osdk.Instance<Isco2434Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsProbe.Props = keyof PhysicsProbe.Props,
+    K extends keyof Isco2434Receipt.Props = keyof Isco2434Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysicsProbe extends $ObjectTypeDefinition {
+export interface Isco2434Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysicsProbe';
-  primaryKeyApiName: 'probeId';
+  apiName: 'Isco2434Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysicsProbe.ObjectSet;
-    props: PhysicsProbe.Props;
-    linksType: PhysicsProbe.Links;
-    strictProps: PhysicsProbe.StrictProps;
-    requiredProps: 'probeId';
-    apiName: 'PhysicsProbe';
-    description: 'A measurement probe from the physical-AI bot (physai_measure.py / physai_evidence.py) that validates process-physics constraints against the ontology invariants.';
-    displayName: 'Physics Probe';
+    objectSet: Isco2434Receipt.ObjectSet;
+    props: Isco2434Receipt.Props;
+    linksType: Isco2434Receipt.Links;
+    strictProps: Isco2434Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2434Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2434.';
+    displayName: 'ISCO-2434 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -132,24 +160,24 @@ export interface PhysicsProbe extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      probes: $ObjectMetadata.Link<LicensingBundle, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2434SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'probeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConstraintSatisfied'
+       *   display name: 'CanonicalTargetId'
        */
-      constraintSatisfied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +205,39 @@ export interface PhysicsProbe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementValue'
+       *   display name: 'ReceiptId'
        */
-      measurementValue: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProbeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      probeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,22 +250,28 @@ export interface PhysicsProbe extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysicsProbe';
+    rid: 'ri.Isco2434Receipt';
     status: 'ACTIVE';
-    titleProperty: 'probeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysicsProbe = {
+export const Isco2434Receipt = {
   type: 'object',
-  apiName: 'PhysicsProbe',
+  apiName: 'Isco2434Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'probeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysicsProbe',
+    rid: 'ri.Isco2434Receipt',
   },
-} satisfies PhysicsProbe & { internalDoNotUseMetadata: { rid: string } } as PhysicsProbe;
+} satisfies Isco2434Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2434Receipt;
